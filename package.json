@@ -1,15 +1,19 @@
 {
   "name": "whatsapp-notifier",
-  "version": "2.0.0",
+  "version": "5.2.1",
+  "private": true,
+  "license": "UNLICENSED",
   "type": "module",
   "main": "server.js",
-  "engines": { "node": ">=20" },
+  "engines": { "node": "22.x" },
   "scripts": { "start": "node server.js" },
   "dependencies": {
-    "@whiskeysockets/baileys": "6.7.9",
+    "@whiskeysockets/baileys": "6.7.24",
     "cors": "^2.8.5",
     "express": "^4.19.2",
     "pino": "^9.4.0",
     "qrcode": "^1.5.4"
-  }
+  },
+  "overrides": { "libsignal": "6.0.0" },
+  "resolutions": { "libsignal": "6.0.0" }
 }

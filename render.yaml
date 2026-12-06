@@ -1,9 +1,9 @@
 services:
   - type: web
-    name: whatsapp-notifier
+    name: whatsapp-server
     runtime: node
-    plan: starter
-    buildCommand: npm install
+    plan: free
+    buildCommand: npm ci --no-audit --no-fund
     startCommand: npm start
     healthCheckPath: /
     envVars:
@@ -11,9 +11,7 @@ services:
         sync: false
       - key: AUTH_DIR
         value: /var/data/auth
-      - key: NODE_VERSION
-        value: "20"
     disk:
-      name: wa-session
+      name: wa-data
       mountPath: /var/data
       sizeGB: 1
