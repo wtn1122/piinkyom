@@ -3,15 +3,13 @@ import cors from "cors";
 import qrcode from "qrcode";
 import pino from "pino";
 import { mkdir, rm } from "node:fs/promises";
-import baileysModule from "@whiskeysockets/baileys";
+import * as baileysNs from "@whiskeysockets/baileys";
 
-// Baileys 6.x is CommonJS. Under Node ESM its default import is the complete
-// exports object, not makeWASocket itself. Resolve both shapes so upgrades do
-// not bring the container down with "makeWASocket is not a function".
-const baileys = baileysModule?.makeWASocket
-  ? baileysModule
-  : baileysModule?.default || baileysModule;
-const makeWASocket = baileys.makeWASocket || baileys.default;
+// \u0646\u0642\u0631\u0623 \u0643\u0644 \u0627\u0644\u0623\u0634\u0643\u0627\u0644 \u0627\u0644\u0645\u0645\u0643\u0646\u0629 \u0644\u062A\u0635\u062F\u064A\u0631 \u0627\u0644\u0645\u0643\u062A\u0628\u0629 (ESM / CommonJS) \u062D\u062A\u0649 \u0644\u0627 \u064A\u062A\u0639\u0637\u0644 \u0627\u0644\u0633\u064A\u0631\u0641\u0631 \u0628\u0639\u062F \u0627\u0644\u062A\u062D\u062F\u064A\u062B
+const baileys = { ...(baileysNs.default && typeof baileysNs.default === "object" ? baileysNs.default : {}), ...baileysNs };
+const makeWASocket =
+  baileys.makeWASocket ||
+  (typeof baileysNs.default === "function" ? baileysNs.default : baileysNs.default?.default);
 const { useMultiFileAuthState, DisconnectReason, fetchLatestBaileysVersion, Browsers } = baileys;
 
 if (typeof makeWASocket !== "function") {
