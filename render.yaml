@@ -1,17 +1,20 @@
 services:
   - type: web
-    name: whatsapp-server
+    name: whatsapp-notifier
     runtime: node
     plan: free
-    buildCommand: npm ci --no-audit --no-fund
+    buildCommand: npm install
     startCommand: npm start
     healthCheckPath: /
     envVars:
       - key: SERVICE_TOKEN
         sync: false
       - key: AUTH_DIR
-        value: /var/data/auth
-    disk:
-      name: wa-data
-      mountPath: /var/data
-      sizeGB: 1
+        value: ./auth
+      - key: NODE_VERSION
+        value: "20"
+    # للخطة المدفوعة Starter: غيّر plan إلى starter و AUTH_DIR إلى /var/data/auth وأضف:
+    # disk:
+    #   name: wa-session
+    #   mountPath: /var/data
+    #   sizeGB: 1
